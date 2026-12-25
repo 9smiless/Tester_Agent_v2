@@ -2,6 +2,7 @@ __pycache__/
 *.py[cod]
 .env
 .env.*
+!.env.example
 temp_repos/
 .DS_Store
 .pytest_cache/

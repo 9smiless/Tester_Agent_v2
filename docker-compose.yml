@@ -1,0 +1,35 @@
+services:
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD:-change_me_in_env}"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"${REDIS_PASSWORD:-change_me_in_env}\" ping | grep -q PONG"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    mem_limit: 512m
+
+  tester-agent-api:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      redis:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      REDIS_URL: redis://:${REDIS_PASSWORD:-change_me_in_env}@redis:6379/0
+      TEMP_DIR: /app/temp_repos
+      ALLOWED_ROOT: /app/temp_repos
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - repo_cache:/app/temp_repos
+    mem_limit: 1g
+
+volumes:
+  redis_data:
+  repo_cache:

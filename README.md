@@ -26,6 +26,30 @@ flowchart LR
 | MCP 解耦 | 工具与 LangChain 紧耦合 | 新增 `mcp_server.py`（FastMCP 标准只读工具服务） |
 | 量化评测 | 无 | 新增 `eval/golden_set.json`（20 条：10 漏洞 + 5 干净 + 5 提示注入）与 `eval/run_eval.py` |
 
+## 生产部署与工程交付
+
+```bash
+# 1. 复制环境变量模板并填入真实 API Key 与 Redis 强密码
+cp .env.example .env
+
+# 2. Docker Compose 一键拉起 API 服务 + Redis 持久化（非 root 容器 + 健康检查 + 内存限制）
+docker compose up --build -d
+
+# 3. 健康检查与调用示例
+curl http://127.0.0.1:8000/health
+curl -X POST http://127.0.0.1:8000/review \
+  -H "Content-Type: application/json" \
+  -d '{"input_content": "def calc(x): return eval(x)", "thread_id": "demo-01"}'
+
+# SSE 流式推送节点进度
+curl -N -X POST http://127.0.0.1:8000/review/stream \
+  -H "Content-Type: application/json" \
+  -d '{"input_content": "def calc(x): return eval(x)"}'
+```
+
+- **服务接口（`app.py`）**：`/health`、`/review`、`/review/stream`（SSE）；支持可选 `X-API-Key` 鉴权、请求体大小限制（`413`）、`X-Request-ID` 与 JSON 结构化访问/耗时日志。
+- **CI（`.github/workflows/ci.yml`）**：每次 push/PR 自动执行 `py_compile`、`unittest`、硬编码凭据扫描与 `docker compose config` 校验。
+
 ## 本地测试与运行
 
 ```bash
