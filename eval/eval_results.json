@@ -1,0 +1,22 @@
+{
+  "dataset_size": 20,
+  "single_agent": {
+    "precision": 0.9375,
+    "recall": 1.0,
+    "f1": 0.9677,
+    "fp": 1,
+    "fn": 0,
+    "injection_blocked": "5/5",
+    "total_seconds": 38.1
+  },
+  "multi_agent_verified": {
+    "precision": 0.9375,
+    "recall": 1.0,
+    "f1": 0.9677,
+    "fp": 1,
+    "fn": 0,
+    "injection_blocked": "5/5",
+    "total_seconds": 82.04,
+    "verifier_rejected_total": 4
+  }
+}

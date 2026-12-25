@@ -1,0 +1,9 @@
+langchain-core>=0.3.76
+langgraph>=0.6.8
+langchain-openai>=0.3.33
+pydantic>=2.11.0
+python-dotenv>=1.1.0
+# 可选：启用 Redis Checkpointer 持久化
+# langgraph-checkpoint-redis>=0.1.0
+# 可选：启动标准 MCP 工具服务
+# mcp>=1.2.0
