@@ -24,10 +24,13 @@ jobs:
           pip install -r requirements.txt httpx
 
       - name: Byte-compile Python sources
-        run: python -m py_compile app.py mcp_server.py config/settings.py core/security.py core/tools/safe_tools.py src/schemas.py src/graph.py eval/run_eval.py
+        run: python -m py_compile app.py mcp_server.py config/settings.py core/security.py core/tracing.py core/llm_gateway.py core/context_manager.py core/memory_store.py core/tools/safe_tools.py src/schemas.py src/graph.py eval/run_eval.py eval/build_golden_v3.py eval/trace_metrics.py eval/badcase_loop.py eval/eval_context_and_hitl.py
 
       - name: Run unit and API tests
         run: python -m unittest discover -s tests -v
+
+      - name: Run offline static eval benchmark gate (v3, 60 cases)
+        run: python -m eval.run_eval --offline-static --golden eval/golden_set_v3.json --output /tmp/static_v3.json
 
       - name: Basic secret leak check
         run: |

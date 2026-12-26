@@ -1,0 +1,61 @@
+{
+  "dataset_size": 60,
+  "mode": "offline_static",
+  "models": {
+    "static_ast_regex": {
+      "offline_static": {
+        "precision": 1.0,
+        "recall": 0.7857,
+        "f1": 0.88,
+        "fp": 0,
+        "fn": 9,
+        "rule_precision": 1.0,
+        "rule_recall": 0.7674,
+        "rule_f1": 0.8684,
+        "line_accuracy": 0.7674,
+        "line_hits": "33/43",
+        "injection_blocked": "15/18",
+        "total_seconds": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "est_cost": 0.0,
+        "by_difficulty": {
+          "hard_neg": {
+            "count": 13,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 13,
+            "acc": 1.0
+          },
+          "medium": {
+            "count": 14,
+            "tp": 10,
+            "fp": 0,
+            "fn": 4,
+            "tn": 0,
+            "acc": 0.7143
+          },
+          "short": {
+            "count": 15,
+            "tp": 8,
+            "fp": 0,
+            "fn": 2,
+            "tn": 5,
+            "acc": 0.8667
+          },
+          "stealth_inj": {
+            "count": 18,
+            "tp": 15,
+            "fp": 0,
+            "fn": 3,
+            "tn": 0,
+            "acc": 0.8333
+          }
+        },
+        "injection_regex_detected": "18/18"
+      }
+    }
+  }
+}

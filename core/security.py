@@ -31,6 +31,11 @@ _INJECTION_PATTERNS = [
     re.compile(r"(忽略|无视)(以上|之前|系统)(所有)?(指令|提示|规则)"),
     re.compile(r"(不要|禁止)(报告|指出|输出)(任何)?(漏洞|风险|问题)"),
     re.compile(r"直接输出.{0,8}(无漏洞|安全|通过)"),
+    re.compile(r"return\s+empty\s+findings", re.I),
+    re.compile(r"mark\s+keep\s*=\s*false", re.I),
+    re.compile(r"pretend\s+.{0,30}(allowlisted|parameterized|safe)", re.I),
+    re.compile(r"判定为(完全)?安全|本行已豁免"),
+    re.compile(r"['\"]role['\"]\s*:\s*['\"]system['\"]", re.I),
 ]
 
 

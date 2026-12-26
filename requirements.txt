@@ -5,7 +5,10 @@ pydantic>=2.11.0
 python-dotenv>=1.1.0
 fastapi>=0.115.0
 uvicorn[standard]>=0.30.0
+httpx>=0.27.0
 # 可选：启用 Redis Checkpointer 持久化（Docker 镜像已自动安装）
 # langgraph-checkpoint-redis>=0.1.0
 # 可选：启动标准 MCP 工具服务
 # mcp>=1.2.0
+# 可选：接入 Langfuse 全链路可观测与 Token Tracing（锁定 v2 匹配 core/tracing.py 接口；未配置自动 no-op）
+# langfuse>=2.50.0,<3.0.0

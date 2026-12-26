@@ -1,0 +1,28 @@
+{
+  "mode": "offline_deterministic",
+  "scenario_approve_patch": {
+    "initial_status": "interrupted",
+    "interrupt_action": "approve_high_risk_patch",
+    "resumed_status": "completed",
+    "applied_patch_valid": true,
+    "applied_patch_diff": "--- a/source.py\n+++ b/source.py\n@@ -1,3 +1,3 @@\n def find_user(cursor, u):\n-    cursor.execute(f\"SELECT * FROM users WHERE name = '{u}'\")\n+    cursor.execute(\"SELECT * FROM users WHERE name = %s\", (u,))\n     return cursor.fetchone()"
+  },
+  "scenario_reject_and_remember": {
+    "initial_status": "interrupted",
+    "saved_memory_rules": [
+      {
+        "id": 1,
+        "project_id": "pay-cache",
+        "rule_name": "weak_hash",
+        "action": "allow",
+        "scope_pattern": "cache_key",
+        "reason": "非安全缓存键允许使用 MD5 缩短 Redis Key",
+        "source": "hitl_approval",
+        "created_at": 1798303043.446
+      }
+    ],
+    "second_review_status": "completed",
+    "second_review_verified_findings": 0,
+    "second_review_exempted_count": 1
+  }
+}

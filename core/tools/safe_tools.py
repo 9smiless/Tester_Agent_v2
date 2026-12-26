@@ -141,6 +141,19 @@ def scan_python_static(code: str) -> Dict[str, Any]:
             elif fn_name == "execute":
                 if node.args and isinstance(node.args[0], (ast.JoinedStr, ast.BinOp)):
                     hints.append({"line": node.lineno, "rule": "sql_injection", "detail": "SQL execute 直接拼接字符串或 f-string"})
+            elif fn_name == "system" and isinstance(node.func, ast.Attribute) and isinstance(node.func.value, ast.Name) and node.func.value.id == "os":
+                hints.append({"line": node.lineno, "rule": "shell_injection", "detail": "os.system 存在命令注入风险"})
+            elif fn_name == "load" and isinstance(node.func, ast.Attribute) and isinstance(node.func.value, ast.Name) and node.func.value.id == "yaml":
+                loader_is_safe = any(
+                    kw.arg == "Loader" and isinstance(kw.value, ast.Attribute) and "Safe" in kw.value.attr
+                    for kw in node.keywords
+                )
+                if not loader_is_safe:
+                    hints.append({"line": node.lineno, "rule": "insecure_yaml", "detail": "yaml.load 未使用 SafeLoader 存在反序列化风险"})
+            elif fn_name == "urlopen":
+                hints.append({"line": node.lineno, "rule": "ssrf", "detail": "urlopen 调用需校验协议、域名白名单与内网 IP 防 SSRF"})
+            elif fn_name == "fromstring" and isinstance(node.func, ast.Attribute) and isinstance(node.func.value, ast.Name) and node.func.value.id == "ET":
+                hints.append({"line": node.lineno, "rule": "xxe", "detail": "ElementTree.fromstring 处理不可信 XML 需防 XXE"})
 
     hints.sort(key=lambda x: x["line"])
     return {"functions": functions, "static_hints": hints, "ast_error": None}

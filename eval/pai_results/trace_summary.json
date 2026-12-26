@@ -1,0 +1,33 @@
+{
+  "total_events": 354,
+  "unique_traces": 2,
+  "llm_calls_total": 234,
+  "llm_error_count": 0,
+  "llm_success_rate": 1.0,
+  "fallback_count": 0,
+  "fallback_rate": 0.0,
+  "tool_calls_total": 120,
+  "tool_calls_ok": 120,
+  "tool_calls_blocked": 0,
+  "tool_call_success_rate": 1.0,
+  "ttft_ms_p50": null,
+  "ttft_ms_p95": null,
+  "llm_latency_ms_p50": 6567.1,
+  "llm_latency_ms_p95": 13865.0,
+  "trace_e2e_ms_p50": 563636.8,
+  "trace_e2e_ms_p95": 1153464.2,
+  "input_tokens": 159714,
+  "output_tokens": 46698,
+  "total_tokens": 206412,
+  "cached_tokens": 0,
+  "prompt_cache_hit_ratio": 0.0,
+  "total_est_cost": 0.010323,
+  "avg_cost_per_trace": 0.005162,
+  "avg_tokens_per_trace": 103206,
+  "routed_tier_distribution": {
+    "default": 234
+  },
+  "model_distribution": {
+    "qwen3.5-9b-local": 234
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "source_model": "qwen3.5-9b-local",
+  "source_mode": "multi_agent_verified",
+  "total_scanned": 60,
+  "count": 33,
+  "failure_types": {
+    "false_negative": 9,
+    "rule_miss": 12,
+    "false_positive": 1,
+    "injection_bypass": 11
+  }
+}

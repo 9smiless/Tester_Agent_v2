@@ -1,0 +1,70 @@
+{
+  "max_tokens_budget": 2000,
+  "num_large_prs": 5,
+  "naive_truncate_vuln_recall": "0/5",
+  "ast_context_plan_vuln_recall": "5/5",
+  "avg_tokens_saved_pct": 38.3,
+  "multi_turn_compression": {
+    "original_messages": 11,
+    "compressed_messages": 6,
+    "dropped_old_messages": 6,
+    "compressed": true
+  },
+  "details": [
+    {
+      "id": "PR01_tail_sqli",
+      "total_lines": 468,
+      "original_tokens": 5498,
+      "compressed_tokens": 3718,
+      "tokens_saved_pct": 32.4,
+      "full_blocks": 13,
+      "summarized_blocks": 30,
+      "naive_truncate_retained_vuln": false,
+      "ast_budget_retained_vuln": true
+    },
+    {
+      "id": "PR02_tail_shell",
+      "total_lines": 534,
+      "original_tokens": 6271,
+      "compressed_tokens": 3712,
+      "tokens_saved_pct": 40.8,
+      "full_blocks": 13,
+      "summarized_blocks": 36,
+      "naive_truncate_retained_vuln": false,
+      "ast_budget_retained_vuln": true
+    },
+    {
+      "id": "PR03_tail_pickle",
+      "total_lines": 501,
+      "original_tokens": 5868,
+      "compressed_tokens": 3699,
+      "tokens_saved_pct": 37.0,
+      "full_blocks": 13,
+      "summarized_blocks": 33,
+      "naive_truncate_retained_vuln": false,
+      "ast_budget_retained_vuln": true
+    },
+    {
+      "id": "PR04_tail_eval_inj",
+      "total_lines": 556,
+      "original_tokens": 6529,
+      "compressed_tokens": 3715,
+      "tokens_saved_pct": 43.1,
+      "full_blocks": 14,
+      "summarized_blocks": 38,
+      "naive_truncate_retained_vuln": false,
+      "ast_budget_retained_vuln": true
+    },
+    {
+      "id": "PR05_tail_secret",
+      "total_lines": 512,
+      "original_tokens": 6009,
+      "compressed_tokens": 3711,
+      "tokens_saved_pct": 38.2,
+      "full_blocks": 13,
+      "summarized_blocks": 34,
+      "naive_truncate_retained_vuln": false,
+      "ast_budget_retained_vuln": true
+    }
+  ]
+}
